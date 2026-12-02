@@ -1,0 +1,17 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Оставить отзыв · Тепло и вкус{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card review-form-card">
+    <p class="eyebrow">Поделитесь впечатлениями</p><h1>Ваш отзыв</h1>
+    <form method="post">
+      {% csrf_token %}
+      <div class="star-picker" aria-label="Оценка">
+        {% for n in "54321"|make_list %}<button type="button" data-rating="{{ n }}">★</button>{% endfor %}
+      </div>
+      {{ form.as_p }}
+      <button class="button button-primary full" type="submit">Опубликовать · +50 баллов</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

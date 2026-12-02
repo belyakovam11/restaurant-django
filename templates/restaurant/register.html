@@ -1,0 +1,15 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Регистрация · Тепло и вкус{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">Добро пожаловать</p><h1>Создать аккаунт</h1>
+    <p>Получите 500 приветственных баллов сразу после регистрации.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button-primary full" type="submit">Зарегистрироваться</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Бронирование · Тепло и вкус{% endblock %}
+{% block content %}
+<section class="section reserve-page">
+  <div class="section-heading"><div><p class="eyebrow">Бронирование</p><h1>Выберите место в зале</h1></div></div>
+  <div class="reserve-layout">
+    <div class="floor-plan">
+      <span class="window-label">Окна</span>
+      {% for table in tables %}
+      <button class="table-seat table-{{ table.seats }}" type="button" data-table="{{ table.id }}" style="left: {{ table.x }}%; top: {{ table.y }}%;"><span>{{ table.number }}</span><small>{{ table.seats }} места</small></button>
+      {% endfor %}
+      <div class="bar">Барная зона</div>
+    </div>
+    <form class="booking-form" method="post">
+      {% csrf_token %}
+      <h3>Детали бронирования</h3>
+      {{ form.as_p }}
+      <button class="button button-primary full" type="submit">Забронировать · +100 баллов</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

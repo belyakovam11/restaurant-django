@@ -1,0 +1,78 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Сезонное меню · Авторская кухня</p>
+    <h1>Вкусно, <em>как дома.</em><br>Красиво, как в праздники.</h1>
+    <p class="hero-lead">Простая еда из лучших ингредиентов, уютная атмосфера и забота в каждой детали.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{% url 'reserve' %}">Забронировать стол</a>
+      <a class="button button-text" href="#menu">Посмотреть меню <span>→</span></a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="Интерьер ресторана">
+  </div>
+  <div class="floating-card">
+    <span class="stars">★★★★★</span>
+    <strong>4.9</strong>
+    <small>по отзывам гостей</small>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="section-heading">
+    <div><p class="eyebrow">Попробуйте прямо сейчас</p><h2>Наше меню</h2></div>
+    <a class="button button-outline" href="{% url 'reserve' %}">Полное меню</a>
+  </div>
+  <div class="menu-grid">
+    <article class="dish-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Овощной суп">
+      <div><span class="tag">Сезонное</span><h3>Тыквенный суп</h3><p>Тыква, сливки, хрустящие тыквенные семечки</p><strong>480 ₽</strong></div>
+    </article>
+    <article class="dish-card featured">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=85" alt="Стейк">
+      <div><span class="tag">Хит</span><h3>Стейк на углях</h3><p>Мраморная говядина, соус демиглас, сезонные овощи</p><strong>1 390 ₽</strong></div>
+    </article>
+    <article class="dish-card">
+      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=85" alt="Паста">
+      <div><span class="tag">Авторское</span><h3>Паста с грибами</h3><p>Лесные грибы, сливочный соус, пармезан</p><strong>690 ₽</strong></div>
+    </article>
+  </div>
+</section>
+
+<section class="section events-section" id="events">
+  <div class="section-heading">
+    <div><p class="eyebrow">Будет интересно</p><h2>Ближайшие мероприятия</h2></div>
+  </div>
+  <div class="events-grid">
+    {% for event in events %}
+    <article class="event-card">
+      <img src="{{ event.image_url|default:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=85' }}" alt="{{ event.title }}">
+      <div class="event-date"><strong>{{ event.date|date:"d" }}</strong><span>{{ event.date|date:"M"|upper }}</span></div>
+      <div class="event-info"><h3>{{ event.title }}</h3><p>{{ event.description }}</p><span>{{ event.time|time:"H:i" }} · {{ event.price }} ₽</span></div>
+    </article>
+    {% empty %}
+    <article class="event-card">
+      <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=85" alt="Дегустация">
+      <div class="event-date"><strong>08</strong><span>ДЕК</span></div>
+      <div class="event-info"><h3>Ужин по-средиземноморски</h3><p>Четыре блюда от шеф-повара и три вина в сопровождении сомелье.</p><span>19:00 · 3 500 ₽</span></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="section-heading">
+    <div><p class="eyebrow">Гости говорят</p><h2>Отзывы</h2></div>
+    {% if user.is_authenticated %}<a class="button button-outline" href="{% url 'review' %}">Оставить отзыв</a>{% endif %}
+  </div>
+  <div class="reviews-grid">
+    {% for review in reviews %}
+    <article class="review-card"><div class="stars">★★★★★</div><p>«{{ review.text }}»</p><strong>{{ review.user.first_name|default:review.user.username }}</strong></article>
+    {% empty %}
+    <article class="review-card"><div class="stars">★★★★★</div><p>«Потрясающий ужин и невероятно тёплая атмосфера. Обязательно вернёмся!»</p><strong>Анна К.</strong></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

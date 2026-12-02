@@ -1,0 +1,22 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Личный кабинет · Тепло и вкус{% endblock %}
+{% block content %}
+<section class="section profile-page">
+  <div class="profile-head">
+    <div><p class="eyebrow">Личный кабинет</p><h1>Здравствуйте, {{ user.first_name|default:user.username }}!</h1></div>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button button-outline" type="submit">Выйти</button></form>
+  </div>
+  <div class="bonus-card">
+    <div><p>Ваш баланс</p><strong>{{ user.profile.bonus_points }}</strong><span>бонусных баллов</span></div>
+    <div class="bonus-progress"><span style="width: 68%"></span></div>
+  </div>
+  <h2>Мои бронирования</h2>
+  <div class="reservation-list">
+    {% for reservation in reservations %}
+    <article><div class="reservation-date"><strong>{{ reservation.date|date:"d" }}</strong><span>{{ reservation.date|date:"M" }}</span></div><div><strong>Стол №{{ reservation.table.number }}</strong><p>{{ reservation.time|time:"H:i" }} · {{ reservation.guests }} гостей</p></div></article>
+    {% empty %}
+    <div class="empty-state"><p>У вас пока нет бронирований</p><a class="button button-primary" href="{% url 'reserve' %}">Выбрать стол</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

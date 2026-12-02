@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Тепло и вкус{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'restaurant/css/style.css' %}">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="{% url 'home' %}" aria-label="На главную">
+      <span class="brand-mark">ТВ</span>
+      <span>Тепло и вкус</span>
+    </a>
+    <nav class="nav">
+      <a href="{% url 'home' %}#menu">Меню</a>
+      <a href="{% url 'home' %}#events">Мероприятия</a>
+      <a href="{% url 'home' %}#reviews">Отзывы</a>
+      {% if user.is_authenticated %}
+        <a class="nav-bonus" href="{% url 'profile' %}">
+          {{ user.profile.bonus_points }} <span>баллов</span>
+        </a>
+        <a class="nav-button" href="{% url 'reserve' %}">Забронировать</a>
+      {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a class="nav-button" href="{% url 'register' %}">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">ТВ</span><span>Тепло и вкус</span></a>
+    <p>ул. Цветочная, 12 · ежедневно 10:00—23:00</p>
+    <p>+7 (495) 123-45-67</p>
+  </footer>
+  <script src="{% static 'restaurant/js/main.js' %}"></script>
+</body>
+</html>
